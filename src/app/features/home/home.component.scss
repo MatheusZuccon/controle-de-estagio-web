@@ -44,3 +44,10 @@
   background-image:linear-gradient(180deg, rgba(2, 21, 38, .88) 0%, rgba(2, 24, 44, .68) 55%, rgba(2, 24, 44, .32) 100%), var(--menu-image);
 }
 .menu-item:focus-visible { outline:3px solid #1689d4; outline-offset:3px; }
+.welcome { margin:20px 0 36px; }
+.welcome h1 { margin:0 0 5px; color:#1f354b; font-size:26px; font-weight:600; }
+.clock { display:block; color:#7a8792; font-size:16px; line-height:1.5; font-variant-numeric:tabular-nums; }
+.clock span:first-child { display:inline-block; }
+.clock span:first-child::first-letter { text-transform:uppercase; }
+.page-heading h2 { margin:0; color:#272b31; font-size:22px; }
+@media (max-width:760px) { .welcome { margin-bottom:28px; } .welcome h1 { font-size:22px; } .clock { font-size:14px; } }

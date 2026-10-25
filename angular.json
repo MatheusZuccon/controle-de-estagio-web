@@ -18,6 +18,12 @@
               "src/styles.scss"
             ],
             "assets": ["src/assets"]
+          },
+          "configurations": {
+            "development": {
+              "optimization": false,
+              "sourceMap": true
+            }
           }
         },
         "serve": {
@@ -27,9 +33,10 @@
           },
           "configurations": {
             "development": {
-              "buildTarget": "controle-de-estagio-web:build"
+              "buildTarget": "controle-de-estagio-web:build:development"
             }
-          }
+          },
+          "defaultConfiguration": "development"
         }
       }
     }

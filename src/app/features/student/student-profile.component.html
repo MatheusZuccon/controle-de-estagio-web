@@ -13,7 +13,7 @@
       <div class="field"><label for="enrollment">Matrícula <em>*</em></label><input id="enrollment" formControlName="enrollment" maxlength="16" inputmode="numeric" (input)="digitsOnly('enrollment')"><mat-error *ngIf="showError('enrollment')">{{ errorMessage('enrollment') }}</mat-error></div>
       <div class="field"><label for="socialName">Nome social</label><input id="socialName" formControlName="socialName" maxlength="150"></div>
       <div class="field"><label for="birthDate">Nascimento <em>*</em></label><input id="birthDate" type="date" formControlName="birthDate"><mat-error *ngIf="showError('birthDate')">{{ errorMessage('birthDate') }}</mat-error></div>
-      <div class="field"><label for="gender">Gênero</label><input id="gender" formControlName="gender" maxlength="100"></div>
+      <div class="field"><label for="gender">Gênero <em>*</em></label><select id="gender" formControlName="gender" required><option value="">Selecione</option><option *ngIf="hasOtherSavedGender" [value]="form.controls.gender.value">{{ form.controls.gender.value }}</option><option *ngFor="let gender of genders" [value]="gender">{{ gender }}</option></select><mat-error *ngIf="showError('gender')">Selecione um gênero.</mat-error></div>
       </div>
     </div>
     <div class="form-grid">

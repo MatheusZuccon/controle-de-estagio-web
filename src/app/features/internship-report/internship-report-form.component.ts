@@ -31,7 +31,7 @@ export class InternshipReportFormComponent implements OnInit, HasUnsavedChanges 
     internshipType: ['', Validators.required],
     reportStartDate: ['', [Validators.required, control => this.validateReportDate(control.value)]],
     reportEndDate: ['', [Validators.required, control => this.validateReportDate(control.value) || (control.value && control.parent?.get('reportStartDate')?.value && control.value < control.parent.get('reportStartDate')?.value ? { endBeforeStart: true } : null)]],
-    deliveredAt: ['', Validators.required],
+    deliveredAt: [{ value: '', disabled: true }, Validators.required],
     hoursReported: ['', [Validators.required, Validators.pattern('^[0-9]+$'), Validators.min(1), Validators.max(10000)]],
     activities: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(6000)]],
   });

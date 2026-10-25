@@ -13,11 +13,13 @@ import { PhotoFrameComponent } from '../../shared/photo-frame.component';
 export class StudentProfileComponent implements OnInit, OnDestroy, HasUnsavedChanges {
   readonly course = 'Tecnologia da Informação e Comunicação - TIC';
   readonly periods = ['1', '2', '3', '4', '5'];
+  readonly genders = ['Masculino', 'Feminino', 'Trans (masculino)', 'Trans (feminino)', 'Não binário', 'Outro', 'Prefiro não informar'];
+  get hasOtherSavedGender(): boolean { const gender = this.form.controls.gender.value; return Boolean(gender && !this.genders.includes(gender)); }
   readonly internshipTypes = [['SUPERVISIONADO', 'Supervisionado'], ['VOLUNTARIO', 'Voluntário'], ['OUTRO', 'Outro']] as const;
   readonly educationLevels = [['FUNDAMENTAL_INCOMPLETO', 'Fundamental incompleto'], ['FUNDAMENTAL_COMPLETO', 'Fundamental completo'], ['MEDIO_INCOMPLETO', 'Médio incompleto'], ['MEDIO_COMPLETO', 'Médio completo'], ['SUPERIOR_INCOMPLETO', 'Superior incompleto'], ['SUPERIOR_COMPLETO', 'Superior completo']] as const;
   photo?: File; photoPreview = signal(''); photoLoadError = signal(false); private destroyed = false; error = ''; submitted = false; saved = false;
   form = this.fb.group({
-    name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(150)]], enrollment: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(16), Validators.pattern('^[0-9]+$')]], socialName: ['', Validators.maxLength(150)], birthDate: ['', [Validators.required, this.minimumAgeValidator]], gender: ['', Validators.maxLength(100)],
+    name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(150)]], enrollment: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(16), Validators.pattern('^[0-9]+$')]], socialName: ['', Validators.maxLength(150)], birthDate: ['', [Validators.required, this.minimumAgeValidator]], gender: ['', [Validators.required, Validators.maxLength(100)]],
     phone: ['', [Validators.required, Validators.minLength(14), Validators.maxLength(15)]], address: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(200)]], postalCode: ['', [Validators.required, Validators.pattern('^[0-9]{5}-[0-9]{3}$')]], neighborhood: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(150)]], city: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(150)]], state: ['', [Validators.required, Validators.pattern('^[A-Z]{2}$')]],
     course: ['', Validators.required], identity: ['', [Validators.required, Validators.maxLength(50)]], cpf: ['', [Validators.required, this.cpfValidator]], academicPeriod: ['', Validators.required], educationLevel: ['', Validators.required], internshipType: ['', Validators.required],
   });

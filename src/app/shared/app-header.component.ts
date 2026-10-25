@@ -16,6 +16,7 @@ import { AuthService } from '../core/auth.service';
         <span class="brand-name">FAETERJ Petrópolis — Sistema de Gestão de Estágios</span>
       </a>
       <nav aria-label="Navegação principal">
+        <a routerLink="/inicio" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Início</a>
         <a *ngIf="auth.isStudent" routerLink="/student-profile" routerLinkActive="active">Meu cadastro</a>
         <a routerLink="/tces" routerLinkActive="active">TCE</a>
         <a routerLink="/internship-reports" routerLinkActive="active">Relatórios</a>

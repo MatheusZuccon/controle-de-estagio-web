@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { AppHeaderComponent } from '../../shared/app-header.component';
@@ -13,9 +14,10 @@ import { AppHeaderComponent } from '../../shared/app-header.component';
       <app-header></app-header>
 
       <section class="page-heading">
-        <p class="eyebrow">SISTEMA DE GEST&#195;O DE EST&#193;GIOS</p>
-        <h1>Selecione um controle</h1>
-        <p>Acesse o m&#243;dulo que deseja utilizar.</p>
+        <div class="welcome">
+          <h1>{{ greeting }}<ng-container *ngIf="name()">, {{ name() }}</ng-container>!</h1>
+          <time class="clock" [attr.datetime]="now().toISOString()"><span>{{ dateLabel }}</span><span aria-hidden="true"> | </span><span>{{ timeLabel }}</span></time>
+        </div>
       </section>
 
       <nav class="menu-options" aria-label="Controles dispon&#237;veis">
@@ -40,6 +42,29 @@ import { AppHeaderComponent } from '../../shared/app-header.component';
     </main>
   `
 })
-export class HomeComponent {
-  constructor(public auth: AuthService, public router: Router) {}
+export class HomeComponent implements OnInit, OnDestroy {
+  name = signal('');
+  gender = signal('');
+  now = signal(new Date());
+  private timer?: ReturnType<typeof setInterval>;
+  private readonly dateFormatter = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  private readonly timeFormatter = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  constructor(public auth: AuthService, public router: Router, private http: HttpClient) {}
+  get dateLabel(): string { return this.dateFormatter.format(this.now()); }
+  get timeLabel(): string { return this.timeFormatter.format(this.now()); }
+  get greeting(): string {
+    const gender = this.gender().trim().toLocaleLowerCase('pt-BR');
+    if (gender === 'masculino' || gender === 'trans (masculino)') return 'Bem-vindo';
+    if (gender === 'feminino' || gender === 'trans (feminino)') return 'Bem-vinda';
+    return 'Olá';
+  }
+  ngOnInit(): void {
+    this.timer = setInterval(() => { this.now.set(new Date()); }, 1000);
+    if (this.auth.isStudent) {
+      this.http.get<{ name?: string; socialName?: string; gender?: string }>(`${this.auth.api}/students/me`).subscribe({ next: user => { this.name.set(user.socialName || user.name || ''); this.gender.set(user.gender || ''); }, error: () => {} });
+    } else {
+      this.http.get<{ name?: string }>(`${this.auth.api}/auth/me`).subscribe({ next: user => { this.name.set(user.name || ''); }, error: () => {} });
+    }
+  }
+  ngOnDestroy(): void { if (this.timer) clearInterval(this.timer); }
 }

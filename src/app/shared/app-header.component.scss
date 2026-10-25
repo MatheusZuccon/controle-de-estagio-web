@@ -49,7 +49,7 @@ nav a {
   padding: 3px 17px 0;
   border-bottom: 3px solid transparent;
   color: rgba(255, 255, 255, .82);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   transition: background-color .15s ease, color .15s ease, border-color .15s ease;
@@ -103,11 +103,13 @@ nav a.active {
 @media (max-width: 760px) {
   :host { width: calc(100% + 28px); margin: -14px -14px 0; }
   header { padding: 0 14px; }
-  nav a { padding-right: 9px; padding-left: 9px; font-size: 12px; }
+  nav a { padding-right: 9px; padding-left: 9px; font-size: 14px; }
   .account-trigger { font-size: 13px; }
 }
 
 @media (max-width: 480px) {
+  header { grid-template-columns: 0 minmax(0, 1fr) auto; }
   .brand { display: none; }
   .account-trigger span { display: none; }
+  nav a { padding-right: 7px; padding-left: 7px; font-size: 13px; }
 }
